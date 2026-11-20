@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six browser worksheets for practical checks</title>
+<meta name="description" content="Six short, interactive examples for checking text, visual media, a basketball log and room measurements.">
+<style>
+:root{font:17px/1.62 system-ui,sans-serif;color:#183c34;background:#f8f7ef}
+*{box-sizing:border-box}body{margin:0}main{max-width:1060px;padding:44px clamp(16px,5vw,70px) 70px;margin:auto}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.16}h1{font-size:clamp(2.4rem,7vw,4.5rem);margin:1.2em 0 .25em}
+h2{font-size:2.05rem;margin-top:0}p{max-width:66ch}a{color:#12624c}nav{display:flex;flex-wrap:wrap;gap:10px 22px;margin:25px 0}
+section{padding:clamp(16px,4vw,34px);margin:30px 0;background:#fffdf6;border:1px solid #c9d4c4;border-radius:8px;scroll-margin-top:1rem}
+label{display:inline-grid;gap:4px;margin:5px 12px 7px 0;font-weight:600}input,select,button{font:inherit;border:1px solid #7e9686;border-radius:4px;padding:5px 9px;background:white;color:inherit}
+input[type=number]{max-width:120px}input[type=text]{width:min(15rem,100%)}output{margin:8px 0;display:block;background:#e9efe2;padding:11px}
+small{font-size:.87rem;color:#466659} svg{width:min(100%,23rem);height:auto} .swatches{margin:12px 0;display:flex;gap:22px;flex-wrap:wrap}
+</style>
+</head>
+<body><main>
+<header><small>Interactive notes by lay zuo</small><h1>Six browser worksheets</h1>
+<p>Use a small example to check a measurement, a model score, a media setting or a game log before applying the result to your own work. Inputs on this page stay in the current browser tab. I maintain the linked tools and guides.</p>
+<nav aria-label="Worksheets">
+<a href="#floor">Floor area</a><a href="#text">Unicode text</a><a href="#gif">GIF frame budget</a><a href="#watermark">Watermark placement</a><a href="#provenance">Model score and base rate</a><a href="#bucket">Build log</a>
+</nav></header>
+<section id="floor">
+<h2>Separate measured area and carton coverage</h2>
+<p>Suppose a room is 12 ft by 10 ft and an alcove outside that rectangle adds 9 square feet. That gives 129 square feet of floor. For 20 square feet per carton and a 10% allowance, the target is 141.9 square feet. Eight cartons cover 160 square feet, with 18.1 square feet coming from carton rounding.</p>
+<label>Floor area (sq ft)<input id="area" type="number" min="0" value="129"></label>
+<label>Allowance (%)<input id="allowance" type="number" min="0" value="10"></label>
+<label>Carton coverage (sq ft)<input id="carton" type="number" min="0.01" value="20" step="any"></label>
+<output id="floor-out"></output>
+<p>Check the supplier’s coverage and your room layout before ordering. For several rooms, try the <a href="https://squarefootagecalculator.co/flooring-calculator/">flooring calculator with a box estimate</a>.</p>
+</section>
+<section id="text">
+<h2>Spot an unchanged character</h2>
+<p>Unicode superscripts and subscripts cover selected characters. In this demo only the decimal digits are mapped. The letters in <code>x2 + h2o</code> stay as they were. A character that looks raised in one font can sit at a different height in another.</p>
+<label>Sample<input id="sample" maxlength="180" value="x2 + h2o"></label>
+<label>Digit style<select id="style"><option value="sup">Superscript</option><option value="sub">Subscript</option></select></label><output id="text-out"></output>
+<p>Keep the original string when the text must survive copy and paste or work in a searchable field. For letters, symbols and platform quirks, see the <a href="https://bestsmalltext.online/">Small Text Studio converter and character guide</a>.</p>
+</section>
+<section id="gif">
+<h2>Estimate the frames a cut would retain</h2>
+<p>When a 12 fps clip holds on the same expression for two seconds, it has roughly 24 frames over that interval. Cutting the hold to one second keeps roughly 12. Animated GIFs can assign different delays to individual frames, so inspect the preview before trimming a variable-delay file.</p>
+<label>Start (seconds)<input id="clip-start" type="number" min="0" value="0.5" step="any"></label>
+<label>End (seconds)<input id="clip-end" type="number" min="0" value="2.5" step="any"></label>
+<label>Constant frames per second<input id="fps" type="number" min="0.1" value="12" step="any"></label>
+<output id="gif-out"></output>
+<p>Check where the last visible frame falls with the <a href="https://gifloom.com/trim-gif">GifLoom animated GIF trimmer</a>.</p>
+</section>
+<section id="watermark">
+<h2>Compare edge insets on two crops</h2>
+<p>A 36 px inset means 4% of the shorter side on a 1600 × 900 preview. The same 36 px is 6% on a 600 × 900 crop. Setting the inset relative to the shorter side gives comparable space between the mark and the nearby edge.</p>
+<label>Inset (% of short side)<input id="inset" type="range" min="1" max="12" value="4"></label>
+<div class="swatches"><svg viewBox="0 0 160 90" role="img" aria-label="Landscape sample"><rect width="160" height="90" fill="#deebdf"/><rect id="wm-l" width="19" height="5" fill="#204b47"/></svg>
+<svg viewBox="0 0 160 90" role="img" aria-label="Portrait crop sample"><rect width="60" height="90" fill="#deebdf"/><rect id="wm-p" width="12" height="5" fill="#204b47"/></svg></div>
+<output id="inset-out"></output>
+<p>Try the same comparison with files you can edit in the <a href="https://watermarkpilot.com/add-watermark-to-photo">photo watermark workspace</a>. Preserve original files and review the exported copies.</p>
+</section>
+<section id="provenance">
+<h2>See how the base rate changes model flags</h2>
+<p>This example uses hypothetical rates for 1,000 images. It illustrates how a false-positive rate and the share of AI-generated images affect the makeup of a group of flagged items. These rates do not describe a particular detector.</p>
+<label>AI-generated images (%)<input id="prevalence" type="number" min="0" max="100" value="10"></label>
+<label>True-positive rate (%)<input id="sensitivity" type="number" min="0" max="100" value="90"></label>
+<label>False-positive rate (%)<input id="falsepos" type="number" min="0" max="100" value="5"></label>
+<output id="model-out"></output>
+<p>With the starting values, about 90 AI images and 45 human-made images would be flagged. Preserve context and read the <a href="https://imagefake.com/fake-image-detector/">limits of a whole-image classification</a> before deciding how to handle an individual image.</p>
+</section>
+<section id="bucket">
+<h2>Count what you actually recorded</h2>
+<p>In Classic and All-Time, write down the role and the attributes selected for one player. Use ten slots for the documented example. Your log can be complete even when the game’s private rating formula is unknown. A separate Salary Cap log needs its own categories and spending limits.</p>
+<label>Observed selections<input id="observed" type="number" min="0" max="10" value="8"></label>
+<label>Selections with a copied grade<input id="graded" type="number" min="0" max="10" value="6"></label>
+<output id="bucket-out"></output>
+<p>Keep an empty cell when a grade was missed. The <a href="https://buildabucket.site/tracker">independent Build a Bucket run tracker</a> can hold the full log.</p>
+</section>
+</main>
+<script>
+const input=document.getElementById.bind(document);
+const val=id=>input(id).valueAsNumber;
+const out=(id,s)=>{input(id).textContent=s;};
+const nice=(n,d=2)=>Number(n.toFixed(d)).toLocaleString('en-US');
+function update(){
+  const a=val('area'), p=val('allowance'), c=val('carton');
+  const target=a*(1+p/100), boxes=Math.ceil(target/c-1e-10);
+  out('floor-out',a>=0&&p>=0&&c>0 ? `${nice(target)} sq ft target · ${nice(boxes,0)} cartons · ${nice(boxes*c-target)} sq ft of extra carton coverage` : 'Enter a floor area, allowance and positive carton coverage.');
+  const digits=input('style').value==='sub'?'₀₁₂₃₄₅₆₇₈₉':'⁰¹²³⁴⁵⁶⁷⁸⁹';
+  out('text-out',input('sample').value.replace(/[0-9]/g,s=>digits[Number(s)])||'The converted sample will appear here.');
+  const start=val('clip-start'),end=val('clip-end'),fps=val('fps');
+  out('gif-out',start>=0&&end>start&&fps>0 ? `${nice(end-start)} seconds · about ${Math.round((end-start)*fps)} frames at a constant rate` : 'Enter an end time after the start and a positive frame rate.');
+  const inset=val('inset');
+  for(const [id,w,h,mark] of [['wm-l',160,90,19],['wm-p',60,90,12]]){
+    const m=Math.min(w,h)*inset/100;
+    input(id).setAttribute('x',w-m-mark);input(id).setAttribute('y',h-m-5);
+  }
+  out('inset-out',`${inset}% inset · ${nice(900*inset/100)} px on the landscape · ${nice(600*inset/100)} px on the portrait`);
+  const rates=['prevalence','sensitivity','falsepos'].map(val);
+  const [prev,sen,fp]=rates.map(x=>x/100), yes=1000*prev*sen, no=1000*(1-prev)*fp;
+  out('model-out',rates.every(x=>x>=0&&x<=100)?`${nice(yes,1)} true flags · ${nice(no,1)} false flags · ${yes+no>0?nice(100*yes/(yes+no),1)+'% of flags from AI-generated images':'no flags under these assumptions'}`:'Enter three percentages between 0 and 100.');
+  const n=val('observed'), g=val('graded');
+  out('bucket-out',Number.isInteger(n)&&Number.isInteger(g)&&n>=g&&n<=10&&g>=0 ? `${10-n} slots pending · ${n-g} recorded choices still missing a copied grade` : 'Enter whole counts with graded selections no higher than observed selections.');
+}
+document.addEventListener('input',update);
+update();
+</script>
+</body></html>
