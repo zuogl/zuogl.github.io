@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MP3 & Local Audio Transcription Workflow Notes — lay zuo</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 2.5rem auto; padding: 0 1.25rem; line-height: 1.65; color: #1e293b; }
+    h1, h2 { color: #0f172a; }
+    code { background: #f1f5f9; padding: 0.15rem 0.35rem; border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; }
+    th, td { border: 1px solid #cbd5e1; padding: 0.6rem 0.75rem; text-align: left; }
+    th { background: #f8fafc; }
+  </style>
+</head>
+<body>
+  <h1>Practical Notes on Converting Local MP3 Recordings to Timestamped Text</h1>
+  <p>Maintained by lay zuo. When turning recorded interviews, lectures, or spoken notes into readable text and captions, three technical checks save the most manual cleanup time:</p>
+  <h2>1. Bitrate &amp; Header Normalization</h2>
+  <p>Speech-focused MP3 files recorded between 64 kbps and 192 kbps carry plenty of clarity for speech recognition, provided variable-bitrate (VBR) frames are decoded sequentially rather than seeking by estimated byte offsets.</p>
+  <h2>2. Speaker Separation &amp; Pause Thresholds</h2>
+  <p>Breaking paragraphs on natural pauses (~1.6 seconds) and labeling up to 8 speakers makes a 45-minute recording skimmable in minutes, especially when each line links directly back to its audio timestamp.</p>
+  <h2>3. Reference Browser Workbench</h2>
+  <p>I built and maintain TranscribePilot's <a href="https://transcribepilot.com/mp3-to-text/">mp3 to text</a> workbench for local audio/video files and live microphone recordings (strictly local files and browser mic — no streaming URL downloads, with automatic 24-hour deletion):</p>
+  <table>
+    <thead>
+      <tr><th>Parameter</th><th>Specification</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Accepted local inputs</td><td>MP3, M4A, WAV, OGG, WEBM, MP4, MOV, FLAC, AAC (up to 500 MB / 120 min) + 60 min browser mic</td></tr>
+      <tr><td>Speaker labels &amp; timing</td><td>Up to 8 distinct speakers with global rename + clickable word-level playback</td></tr>
+      <tr><td>Pricing model</td><td>Free browser reading (up to 30 min in supported core regions); $2.99 one-time unlock for TXT/SRT/VTT &amp; AI summaries (no subscription)</td></tr>
+      <tr><td>Retention</td><td>Automatic 24-hour purge or instant Delete Now</td></tr>
+    </tbody>
+  </table>
+  <p><a href="/">Back to index</a></p>
+</body>
+</html>
