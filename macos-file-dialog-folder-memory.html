@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>macOS Open &amp; Save Dialog Folder Memory: Per-Website, Per-Chat &amp; Default Folder X Comparison</title>
+  <meta name="description" content="Technical comparison of macOS NSOpenPanel and NSSavePanel folder memory approaches: native macOS defaults, Default Folder X, and context-aware PathCue." />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 780px; margin: 48px auto; padding: 0 20px; line-height: 1.65; color: #111827; }
+    h1 { font-size: 1.9rem; line-height: 1.25; }
+    h2 { margin-top: 2rem; font-size: 1.35rem; }
+    a { color: #2563eb; }
+    table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.95rem; }
+    th, td { border: 1px solid #e5e7eb; padding: 10px 12px; text-align: left; }
+    th { background: #f9fafb; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    .callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 6px; margin: 1.5rem 0; }
+  </style>
+</head>
+<body>
+  <h1>macOS Open &amp; Save Dialog Folder Memory: Fixing Folder Cross-Talk Across Browsers and Chat Apps</h1>
+  <p>By lay zuo · Updated 2026-12-21</p>
+
+  <p>On macOS, standard <code>NSOpenPanel</code> and <code>NSSavePanel</code> file dialogs persist only one <code>NSNavLastRootDirectory</code> per application bundle. For developers, designers, and remote teams who live inside multi-tab browsers (Chrome, Arc, Safari, Firefox) and multi-channel messaging apps (Slack, Discord, Telegram, Lark, WeChat), a single per-app folder creates constant friction:</p>
+  <ul>
+    <li>Uploading an invoice PDF in Chrome resets the next GitHub attachment or Figma asset export back to your tax folder.</li>
+    <li>Downloading assets and uploading deliverables on the same site overwrite each other because macOS does not separate <strong>Open</strong> and <strong>Save</strong> directories.</li>
+    <li>Switching client channels in Slack or WeChat during screen sharing can accidentally open the previous client's folder.</li>
+  </ul>
+
+  <h2>Comparing Approaches on macOS 14+ (Sonoma / Sequoia)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Capability</th>
+        <th>Stock macOS</th>
+        <th>Default Folder X</th>
+        <th>PathCue</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Memory Granularity</td>
+        <td>1 folder per app</td>
+        <td>Per app + manual rules/sidebar</td>
+        <td>Automatic per website domain, URL path prefix, chat contact/channel, and project window</td>
+      </tr>
+      <tr>
+        <td>Separate Open vs Save</td>
+        <td>No</td>
+        <td>Shared default per app</td>
+        <td>Yes — independent Open and Save folder memory per context</td>
+      </tr>
+      <tr>
+        <td>Browser Support Without Extensions</td>
+        <td>N/A</td>
+        <td>App-level only</td>
+        <td>9 browsers (Safari, Chrome, Arc, Dia, Edge, Brave, Vivaldi, Firefox, Zen) + private-window auto-skip</td>
+      </tr>
+      <tr>
+        <td>Chat Contact Isolation</td>
+        <td>No</td>
+        <td>App-level only</td>
+        <td>Slack, Discord, Telegram, Lark/Feishu, WeChat, WeCom</td>
+      </tr>
+      <tr>
+        <td>Footprint &amp; Storage</td>
+        <td>Built-in</td>
+        <td>Full dialog enhancement suite (~$39.95)</td>
+        <td>4.23 MB native Swift 6.2 Universal binary; 100% local SQLite, zero in-app telemetry</td>
+      </tr>
+      <tr>
+        <td>Pricing</td>
+        <td>Free</td>
+        <td>$39.95</td>
+        <td>14-day free trial (no card); $9.90 early-bird one-time lifetime license (3 Macs)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Try it directly:</strong> <a href="https://pathcue.app/">PathCue for macOS</a> docks a slim 40px non-activating frosted HUD onto standard macOS file dialogs, preserves pre-filled <code>Save As</code> filenames, yields automatically while you type, and includes one-click Undo. Checksums and release details are published on the <a href="https://pathcue.app/changelog/">PathCue changelog</a>.
+  </div>
+
+  <h2>Honest Technical Boundaries</h2>
+  <ul>
+    <li>Requires macOS 14.0 Sonoma or newer (Universal Apple Silicon + Intel).</li>
+    <li>Works with standard macOS Accessibility / <code>NSOpenPanel</code> / <code>NSSavePanel</code> dialogs; does not intercept browser drag-and-drop uploads or non-standard custom file pickers.</li>
+    <li>First install requires only macOS Accessibility permission (no Screen Recording prompt required; optional local-memory Vision OCR for WeChat/WeCom/Lark is opt-in inside Settings).</li>
+    <li>v0.0.1 is distributed as an independent direct Universal <code>.dmg</code> with a published SHA-256 digest and first-launch Gatekeeper instructions (not yet Apple Developer ID notarized).</li>
+  </ul>
+
+  <p><a href="/">← Back to Notes Index</a></p>
+</body>
+</html>
